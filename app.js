@@ -32,8 +32,8 @@ app.use(bodyParser.urlencoded({extended: true}));
 app.use(bodyParser.json());
 
 const supabase = 
-    supabaseClient.createClient('https://minhaurl', 
-        'minhaAPIKey')
+    supabaseClient.createClient('https://wgosgzkfmlvgjigiyneq.supabase.co/', 
+        'sb_publishable_sI9FtxYmu_Owe7TzKW2LwQ_oOjRXQaR')
 
 
 app.get('/products', async (req, res) => {
