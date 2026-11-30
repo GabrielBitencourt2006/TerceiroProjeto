@@ -36,25 +36,32 @@ const supabase =
         'sb_publishable_sI9FtxYmu_Owe7TzKW2LwQ_oOjRXQaR')
 
 
+// Listar todos os produtos
 app.get('/products', async (req, res) => {
     const {data, error} = await supabase
         .from('products')
         .select()
+    if (error) {
+        console.log(error);
+        return res.status(500).send(error);
+    }
     res.send(data);
-    console.log(`lists all products${data}`);
 });
 
+// Buscar um produto pelo ID
 app.get('/products/:id', async (req, res) => {
-    console.log("id = " + req.params.id);
     const {data, error} = await supabase
         .from('products')
         .select()
         .eq('id', req.params.id)
+    if (error) {
+        console.log(error);
+        return res.status(500).send(error);
+    }
     res.send(data);
-
-    console.log("retorno "+ data);
 });
 
+// Cadastrar um produto
 app.post('/products', async (req, res) => {
     const {error} = await supabase
         .from('products')
@@ -64,15 +71,13 @@ app.post('/products', async (req, res) => {
             price: req.body.price,
         })
     if (error) {
-        res.send(error);
+        console.log(error);
+        return res.status(500).send(error);
     }
     res.send("created!!");
-    console.log("retorno "+ req.body.name);
-    console.log("retorno "+ req.body.description);
-    console.log("retorno "+ req.body.price);
-
 });
 
+// Alterar um produto
 app.put('/products/:id', async (req, res) => {
     const {error} = await supabase
         .from('products')
@@ -83,30 +88,31 @@ app.put('/products/:id', async (req, res) => {
         })
         .eq('id', req.params.id)
     if (error) {
-        res.send(error);
+        console.log(error);
+        return res.status(500).send(error);
     }
     res.send("updated!!");
 });
 
+// Deletar um produto
 app.delete('/products/:id', async (req, res) => {
-    console.log("delete: " + req.params.id);
     const {error} = await supabase
         .from('products')
         .delete()
         .eq('id', req.params.id)
     if (error) {
-        res.send(error);
+        console.log(error);
+        return res.status(500).send(error);
     }
-    res.send("deleted!!")
-    console.log("delete: " + req.params.id);
-
+    res.send("deleted!!");
 });
 
 app.get('/', (req, res) => {
     res.send("Hello I am working my friend Supabase <3");
 });
 
-app.get('*', (req, res) => {
+// Qualquer outra rota (Express 5 não aceita mais '*')
+app.use((req, res) => {
     res.send("Hello again I am working my friend to the moon and behind <3");
 });
 
