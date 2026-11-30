@@ -1,0 +1,27 @@
+{
+  "name": "supabaseback",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GabrielBitencourt2006/TerceiroProjeto.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/GabrielBitencourt2006/TerceiroProjeto/issues"
+  },
+  "homepage": "https://github.com/GabrielBitencourt2006/TerceiroProjeto#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "body-parser": "^2.4.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "morgan": "^1.12.1"
+  }
+}
