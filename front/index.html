@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD de Produtos</title>
+  <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📦 CRUD de Produtos</h1>
+    <p>Front End → API Node.js → Supabase</p>
+  </header>
+
+  <main>
+    <!-- Cadastro de produto (agora com o campo descrição) -->
+    <section class="card">
+      <h2>Cadastrar produto</h2>
+      <form id="add-product-form">
+        <label for="name">Nome</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="description">Descrição</label>
+        <textarea id="description" name="description" rows="2"></textarea>
+
+        <label for="price">Preço</label>
+        <input type="number" id="price" name="price" required step="1" min="0">
+
+        <button type="submit" class="btn btn-primary">Cadastrar</button>
+      </form>
+    </section>
+
+    <!-- Alteração de produto (botão Update preenche este formulário) -->
+    <section class="card" id="update-section">
+      <h2>Alterar produto</h2>
+      <p class="hint">Clique em "Editar" em um produto da lista para preencher este formulário.</p>
+      <form id="update-product-form">
+        <label for="update-id">ID</label>
+        <input type="number" id="update-id" readonly required>
+
+        <label for="update-name">Nome</label>
+        <input type="text" id="update-name" required>
+
+        <label for="update-description">Descrição</label>
+        <textarea id="update-description" rows="2"></textarea>
+
+        <label for="update-price">Preço</label>
+        <input type="number" id="update-price" required step="1" min="0">
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Salvar alterações</button>
+          <button type="button" id="cancel-update" class="btn btn-secondary">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Consulta pelo ID -->
+    <section class="card">
+      <h2>Consultar por ID</h2>
+      <form id="search-product-form" class="inline">
+        <input type="number" id="search-id" placeholder="Digite o ID" required min="1">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+      </form>
+      <div id="search-result"></div>
+    </section>
+
+    <!-- Lista de produtos -->
+    <section class="card card-wide">
+      <h2>Produtos cadastrados</h2>
+      <ul id="products"></ul>
+    </section>
+  </main>
+
+  <div id="message"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
